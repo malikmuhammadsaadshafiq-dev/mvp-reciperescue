@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeRescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">RECIPE RESCUE</h1>
+      <p class="subtitle">Extract & Organize Recipes</p>
+    </header>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Extracting recipe...</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="recipeForm" class="recipe-form">
+      <input 
+        type="text" 
+        id="recipeInput" 
+        class="recipe-input" 
+        placeholder="Paste recipe URL or name..."
+        required
+      >
+      <button type="submit" class="btn btn-primary">Add Recipe</button>
+    </form>
+
+    <div class="actions">
+      <button id="extractBtn" class="btn btn-primary">Extract Current Page</button>
+      <button id="printBtn" class="btn btn-secondary">Print List</button>
+      <button id="clearBtn" class="btn btn-danger">Clear All</button>
+    </div>
+
+    <div id="recipeList" class="recipe-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

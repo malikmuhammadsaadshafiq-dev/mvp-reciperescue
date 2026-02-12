@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #FFFEF0;
+  color: #000;
+  width: 400px;
+  min-height: 600px;
+}
+
+.container {
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  border-bottom: 4px solid #000;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #333;
+  font-weight: 400;
+}
+
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.recipe-input {
+  width: 100%;
+  padding: 12px;
+  border: 4px solid #000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  background: #fff;
+  box-shadow: 4px 4px 0 0 #000;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.recipe-input:focus {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 #000;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 4px solid #000;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background-color: #FF6B6B;
+  color: #000;
+  box-shadow: 4px 4px 0 0 #000;
+}
+
+.btn-primary:hover {
+  transform: translate(1px, -1px);
+  box-shadow: 5px 5px 0 0 #000;
+}
+
+.btn-primary:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 #000;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #000;
+  box-shadow: 4px 4px 0 0 #000;
+}
+
+.btn-secondary:hover {
+  transform: translate(1px, -1px);
+  box-shadow: 5px 5px 0 0 #000;
+}
+
+.btn-secondary:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 #000;
+}
+
+.btn-danger {
+  background-color: #000;
+  color: #FF6B6B;
+  box-shadow: 4px 4px 0 0 #FF6B6B;
+}
+
+.btn-danger:hover {
+  transform: translate(1px, -1px);
+  box-shadow: 5px 5px 0 0 #FF6B6B;
+}
+
+.btn-danger:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 #FF6B6B;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recipe-card {
+  background: #fff;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0 0 #000;
+  padding: 16px;
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+}
+
+.recipe-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 0 #000;
+  transition: all 0.2s;
+}
+
+.recipe-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.recipe-card p {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-btn {
+  padding: 6px 12px;
+  font-size: 11px;
+  border: 3px solid #000;
+  background: #fff;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.card-btn:hover {
+  background: #FF6B6B;
+  transform: translate(1px, 1px);
+}
+
+.card-btn.delete:hover {
+  background: #000;
+  color: #FF6B6B;
+}
+
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 254, 240, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border: 4px solid #000;
+}
+
+.loading.hidden {
+  display: none;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #000;
+  border-top-color: #FF6B6B;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+.message {
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 4px solid #000;
+  font-weight: 700;
+  text-align: center;
+  animation: fadeIn 0.3s;
+}
+
+.message.success {
+  background: #90EE90;
+}
+
+.message.error {
+  background: #FF6B6B;
+  color: #fff;
+  animation: shake 0.5s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.saved-indicator {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: #FF6B6B;
+  border: 2px solid #000;
+}
